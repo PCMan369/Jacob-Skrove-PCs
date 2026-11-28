@@ -116,7 +116,7 @@ const builds = [
         "model": "500GB SATA SSD"
       },
       "psu": {
-        "model": "80+ Gold 650w"
+        "model": "80+ Gold 600w"
       },
       "case": {
         "model": "Okinos Aqua Uno"
