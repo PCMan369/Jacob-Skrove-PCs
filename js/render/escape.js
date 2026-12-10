@@ -10,6 +10,12 @@
   ================================================================
 */
 
+/* Old browsers (A-109): iOS 9 and Chrome 49-50 have no NodeList.forEach, which the menu, gallery and FAQ scripts use.
+   This file loads first on every page. */
+if (typeof NodeList !== 'undefined' && NodeList.prototype && !NodeList.prototype.forEach) {
+  NodeList.prototype.forEach = Array.prototype.forEach;
+}
+
 function escapeHtml(value) {
   return String(value === null || value === undefined ? '' : value)
     .replace(/&/g, '&amp;')
