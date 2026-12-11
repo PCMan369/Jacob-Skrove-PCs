@@ -15,7 +15,25 @@
 
 const events = [
 
-  // No event is currently active.
+  {
+    id: "christmas-2026",
+    name: "Christmas Sale",
+    active: true,
+    starts: new Date("2026-12-12T00:00:00"),
+    ends:   new Date("2026-12-25T00:00:00"),
+    banner: "Discounted for the Christmas season!",
+    showCountdown: true
+  },
+
+  {
+    id: "newyear-2026",
+    name: "New Years Sale",
+    active: true,
+    starts: new Date("2026-12-26T00:00:00"),
+    ends:   new Date("2027-01-02T00:00:00"),
+    banner: "Discounted for the New Year!",
+    showCountdown: true
+  }
 
 ];
 
