@@ -70,9 +70,9 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text);
 }
 
-h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
-h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); }
-h3 { font-size: clamp(1rem, 2vw, 1.35rem); }
+h1 { font-size: 1.75rem; font-size: clamp(1.75rem, 4vw, 2.75rem); }
+h2 { font-size: 1.4rem; font-size: clamp(1.4rem, 3vw, 2.1rem); }
+h3 { font-size: 1rem; font-size: clamp(1rem, 2vw, 1.35rem); }
 h4 { font-size: 1.05rem; }
 
 p {
@@ -172,18 +172,21 @@ strong {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+  grid-gap: 1.5rem;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+  grid-gap: 1.5rem;
 }
 
 .builds-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+  grid-gap: 1.5rem;
 }
 
 .text-center { text-align: center; }
@@ -200,6 +203,7 @@ strong {
    ============================================================ */
 
 .site-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -542,6 +546,7 @@ strong {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
+  grid-gap: 4rem;
   align-items: center;
 }
 
@@ -674,6 +679,7 @@ strong {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
+  grid-gap: 4rem;
   align-items: start;
 }
 
@@ -694,10 +700,12 @@ strong {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
+  grid-gap: 4rem;
   align-items: start;
 }
 
 .about-side {
+  position: -webkit-sticky;
   position: sticky;
   top: 6rem;
 }
@@ -726,6 +734,7 @@ strong {
   .about-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+    grid-gap: 2rem;
   }
 
   .about-side {
@@ -945,6 +954,7 @@ strong {
    changed. */
 .empty-state h1,
 .empty-state h2 {
+  font-size: 1rem;
   font-size: clamp(1rem, 2vw, 1.35rem);
   margin-bottom: 0.5rem;
 }
@@ -1230,6 +1240,7 @@ strong {
       grid-row: span 6;
       grid-template-rows: subgrid;
       row-gap: 0;
+      grid-row-gap: 0;
     }
   }
 }
@@ -1252,6 +1263,7 @@ strong {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
+  grid-gap: 1.25rem;
 }
 
 /* Visual Redesign, gallery "Photo tile shape", Option B (A-027). Tiles were
@@ -1297,7 +1309,10 @@ strong {
 
 .gallery-item-video-icon {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1455,6 +1470,7 @@ strong {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 2.5rem;
+  grid-gap: 2.5rem;
   align-items: start;
 }
 
@@ -1492,6 +1508,7 @@ strong {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.25rem;
+  grid-gap: 1.25rem;
 }
 
 .form-group {
@@ -1811,6 +1828,7 @@ strong {
   .two-col.center {
     grid-template-columns: 1fr;
     gap: 2.25rem;
+    grid-gap: 2.25rem;
   }
 
   .grid-2 {
@@ -1987,6 +2005,7 @@ strong {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
+  grid-gap: 3rem;
   align-items: center;
   background: var(--card);
   border: 1px solid var(--border);
@@ -2071,6 +2090,7 @@ strong {
   .notify-box {
     grid-template-columns: 1fr;
     gap: 2rem;
+    grid-gap: 2rem;
     padding: 2rem;
   }
 }
@@ -2203,4 +2223,52 @@ strong {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+}
+
+/* Old browsers (A-109): clamp() is not understood before Safari 13.1 / Chrome 79, so the lines above fall back to
+   the phone sizes. These steps give tablets and desktops on those browsers sizes close to what clamp() gives at
+   768, 1024 and 1280px. Modern browsers skip this block. */
+@supports not (font-size: clamp(1px, 1vw, 2px)) {
+  @media (min-width: 768px) {
+    h1 { font-size: 1.95rem; }
+    h2 { font-size: 1.45rem; }
+    .empty-state h1, .empty-state h2 { font-size: 1rem; }
+  }
+  @media (min-width: 1024px) {
+    h1 { font-size: 2.55rem; }
+    h2 { font-size: 1.9rem; }
+    h3, .empty-state h1, .empty-state h2 { font-size: 1.25rem; }
+  }
+  @media (min-width: 1280px) {
+    h1 { font-size: 2.75rem; }
+    h2 { font-size: 2.1rem; }
+    h3, .empty-state h1, .empty-state h2 { font-size: 1.35rem; }
+  }
+}
+
+/* Old browsers (A-109): aspect-ratio is not understood before Safari 15 / Chrome 88. A spacer sized by padding gives
+   each box its shape and the photo fills it. Modern browsers skip this block. */
+@supports not (aspect-ratio: 1 / 1) {
+  .build-image,
+  .gallery-item {
+    position: relative;
+  }
+  .build-image::before {
+    content: "";
+    display: block;
+    padding-top: 100%;
+  }
+  .gallery-item::before {
+    content: "";
+    display: block;
+    padding-top: 133.3333%;
+  }
+  .build-image > img,
+  .build-image > [class*="placeholder"],
+  .gallery-item > img,
+  .gallery-item > video {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
 }
