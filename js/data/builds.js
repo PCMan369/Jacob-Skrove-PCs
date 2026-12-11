@@ -20,8 +20,8 @@ const builds = [
     "title": "Ryzen 7 5700G / RTX 3070",
     "status": "available",
     "price": "$850",
-    "eventId": null,
-    "eventPrice": null,
+    "eventId": "christmas-2026",
+    "eventPrice": "$750",
     "summary": "Capable gaming PC ready for 1440p and 1080p.",
     "components": {
       "cpu": {
@@ -96,8 +96,8 @@ const builds = [
     "title": "Ryzen 5 2600X / GTX 1660 TI",
     "status": "available",
     "price": "$550",
-    "eventId": null,
-    "eventPrice": null,
+    "eventId": "christmas-2026",
+    "eventPrice": "$450",
     "summary": "Cleaned and stress tested 1080p gaming PC.",
     "components": {
       "cpu": {
