@@ -19,7 +19,7 @@ const events = [
     id: "christmas-2026",
     name: "Christmas Sale",
     active: true,
-    starts: new Date("2026-12-12T00:00:00"),
+    starts: new Date("2026-12-11T00:00:00"),
     ends:   new Date("2026-12-25T00:00:00"),
     banner: "Discounted for the Christmas season!",
     showCountdown: true
