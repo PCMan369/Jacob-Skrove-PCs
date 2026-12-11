@@ -53,11 +53,13 @@
   display: grid;
   grid-template-columns: 0.8fr 1fr;
   gap: 0;
+  grid-gap: 0;
   align-items: start;
 }
 
 /* ---- Photo/video gallery ---- */
 .listing-gallery {
+  position: -webkit-sticky;
   position: sticky;
   top: calc(var(--header-h) + 1.5rem);
   padding-right: 2.5rem;
@@ -192,7 +194,10 @@
 
 .gallery-thumb-video-icon {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -438,6 +443,7 @@
   .listing-layout {
     grid-template-columns: 1fr;
     gap: 2rem;
+    grid-gap: 2rem;
   }
 
   .listing-gallery {
@@ -458,5 +464,20 @@
 @media (max-width: 640px) {
   .listing-price {
     font-size: 1.6rem;
+  }
+}
+
+/* Old browsers (A-109): see the aspect-ratio note at the end of style.css. */
+@supports not (aspect-ratio: 1 / 1) {
+  .gallery-main::before {
+    content: "";
+    display: block;
+    padding-top: 133.3333%;
+  }
+  .gallery-main > .gallery-main-img,
+  .gallery-main > .gallery-main-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
   }
 }
