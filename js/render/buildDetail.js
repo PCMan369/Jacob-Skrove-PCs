@@ -41,9 +41,14 @@ function initBuildDetailPage() {
   var contentEl = document.getElementById('build-content');
   if (!contentEl) return;
 
-  var params = new URLSearchParams(window.location.search);
+  // Read ?id= by hand: URLSearchParams is missing before Safari 10.1 / Chrome 49 (A-109).
+  var idMatch = /[?&]id=([^&#]*)/.exec(window.location.search);
+  var queryId = null;
+  if (idMatch) {
+    try { queryId = decodeURIComponent(idMatch[1].replace(/\+/g, ' ')); } catch (e) { queryId = null; }
+  }
   // pc-<id>.html pages (made by build-tools/previews.py) carry the id in data-build-id; build.html?id=<id> still works.
-  var id = contentEl.getAttribute('data-build-id') || params.get('id');
+  var id = contentEl.getAttribute('data-build-id') || queryId;
   var build = builds.find(function (b) { return b.id === id; }) || null;
   // Only available or sold listings have a public page; anything else is "not found".
   if (build && build.status !== 'available' && build.status !== 'sold') build = null;
@@ -184,7 +189,7 @@ function initBuildDetailPage() {
     if (activeEvent && activeEvent.id === build.eventId) {
       priceHtml =
         '<div class="price-original">' + escapeHtml(build.price) + '</div>' +
-        '<div style="display:flex; align-items:center; gap:0.6rem;">' +
+        '<div class="fg-row-06" style="display:flex; align-items:center; gap:0.6rem;">' +
           '<div class="price-event">' + escapeHtml(build.eventPrice) + '</div>' +
           '<span class="event-badge">' + escapeHtml(activeEvent.name) + '</span>' +
         '</div>';
@@ -210,7 +215,7 @@ function initBuildDetailPage() {
           '<input type="hidden" name="_url" value="' + escapeHtml(pageUrl) + '">' +
           '<input type="hidden" name="system" value="' + escapeHtml(build.title) + '">' +
           '<input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off">' +
-          '<div style="display:flex; flex-direction:column; gap:1rem;">' +
+          '<div class="fg-col-1" style="display:flex; flex-direction:column; gap:1rem;">' +
             '<div class="form-group"><label class="form-label" for="name">Your Name</label>' +
               '<input type="text" id="name" name="name" class="form-input" placeholder="First name is fine" required autocomplete="name"></div>' +
             '<div class="form-group"><label class="form-label" for="email">Your Email</label>' +
