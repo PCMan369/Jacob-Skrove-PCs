@@ -1,0 +1,22 @@
+<script>
+  /* Old browsers (B-110): flex "gap" is missing before Safari 14.1 / Chrome 84. When it is, mark the page and load
+     css/flexgap-fallback.css, which reproduces each gap with margins. Modern browsers never download that file.
+     This script sits at the very start of <body>, so it runs before any content is drawn. */
+  (function () {
+    try {
+      var box = document.createElement('div');
+      box.style.display = 'flex';
+      box.style.flexDirection = 'column';
+      box.style.rowGap = '1px';
+      box.appendChild(document.createElement('div'));
+      box.appendChild(document.createElement('div'));
+      document.body.appendChild(box);
+      var supported = box.scrollHeight === 1;
+      document.body.removeChild(box);
+      if (!supported) {
+        document.documentElement.className += ' no-flex-gap';
+        document.write('<link rel="stylesheet" href="css/flexgap-fallback.css">');
+      }
+    } catch (e) {}
+  })();
+</script>
