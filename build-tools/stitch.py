@@ -54,6 +54,7 @@ HEADER_MARKER_RE = re.compile(r"<!--HEADER:([a-z0-9-]+)-->")
 FOOTER_MARKER = "<!--FOOTER-->"
 SEO_MARKER = "<!--SEO-->"
 ANALYTICS_MARKER = "<!--ANALYTICS-->"
+COMPAT_MARKER = "<!--COMPAT-->"
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.DOTALL)
 DESCRIPTION_RE = re.compile(r'<meta name="description" content="([^"]*)"')
@@ -195,6 +196,8 @@ def main() -> int:
     header_template = header_path.read_text(encoding="utf-8")
     footer_template = footer_path.read_text(encoding="utf-8")
     analytics_template = analytics_path.read_text(encoding="utf-8") if analytics_path.exists() else ""
+    compat_path = PARTIALS_DIR / "compat.html"
+    compat_template = compat_path.read_text(encoding="utf-8") if compat_path.exists() else ""
 
     try:
         site_url = get_site_url()
@@ -246,6 +249,16 @@ def main() -> int:
             continue
         else:
             print(f"NOTE: {src_file.name} has no <!--ANALYTICS--> marker — this page will not have Google Analytics on it.")
+
+        compat_count = content.count(COMPAT_MARKER)
+        if compat_count == 1:
+            content = content.replace(COMPAT_MARKER, compat_template)
+        elif compat_count > 1:
+            print(f"ERROR: {src_file.name} has {compat_count} <!--COMPAT--> markers — should have exactly 1.")
+            skipped.append((src_file.name, f"{compat_count} <!--COMPAT--> markers found"))
+            continue
+        else:
+            print(f"NOTE: {src_file.name} has no <!--COMPAT--> marker — old browsers will not get the flex-gap fallback on this page.")
 
         # General-purpose value tokens, usable anywhere in a page — e.g.
         # baking a real form `action`/`_next` directly into static HTML

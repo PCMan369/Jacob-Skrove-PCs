@@ -1,0 +1,103 @@
+/* ============================================================================
+   flexgap-fallback.css (B-110)
+   Browsers before Safari 14.1 / Chrome 84 ignore "gap" on flex containers, so every flex gap in the site's CSS
+   disappears there. A small script in each page's head (js/partials/compat.html) adds the class "no-flex-gap"
+   to <html> and loads this file ONLY when flex gap is unsupported; modern browsers never download it.
+   Each rule reproduces one gap with margins. The gap values below must match the CSS they stand in for.
+   Verified by comparing every element's box against the normal render (TESTING.md).
+   To add a new flex container with a gap: add its fallback here, in the matching group.
+   ============================================================================ */
+
+/* no-fallback-needed: .btn .event-badge */
+/* ^ these flex containers hold only text (an arrow or dot is part of the text), so their gap never shows. The guard
+   test in build-tools/test-content.py reads this line; add a class here only after checking it never holds two items. */
+
+/* ---- Columns: space above every item but the first -------------------------------------------------------- */
+.no-flex-gap .listing-details > * + * { margin-top: 1.5rem; }
+.no-flex-gap .listing-price-row > * + * { margin-top: 0.35rem; }
+.no-flex-gap .listing-price-wrap > * + * { margin-top: 0.25rem; }
+.no-flex-gap .nav-dropdown-menu > * + * { margin-top: 0.1rem; }
+.no-flex-gap .hamburger > * + * { margin-top: 5px; }
+.no-flex-gap .mobile-nav > * + * { margin-top: 0.25rem; }
+.no-flex-gap .mobile-nav > .nav-cta { margin-top: calc(0.25rem + 0.25rem); } /* .nav-cta has its own 0.25rem */
+.no-flex-gap .build-specs > * + * { margin-top: 0.35rem; }
+.no-flex-gap .gallery-placeholder > * + * { margin-top: 0.5rem; }
+.no-flex-gap .contact-info > * + * { margin-top: 1.25rem; }
+.no-flex-gap .form-group > * + * { margin-top: 0.45rem; }
+.no-flex-gap .fg-col-1 > * + * { margin-top: 1rem; }
+.no-flex-gap .fg-col-1 > .form-privacy { margin-top: calc(1rem + 0.25rem); } /* .form-privacy has its own 0.25rem */
+/* the notify form starts with hidden inputs: only items that follow another visible item get the space */
+.no-flex-gap .notify-form-wrap > :not(input) + :not(input) { margin-top: 1rem; }
+.no-flex-gap .notify-form-wrap > .form-privacy { margin-top: calc(1rem + 0.25rem); } /* .form-privacy has its own 0.25rem */
+
+/* ---- Rows: space to the left of every item but the first --------------------------------------------------- */
+.no-flex-gap .header-nav > * + * { margin-left: 0.15rem; }
+.no-flex-gap .header-nav > .nav-cta { margin-left: calc(0.4rem + 0.15rem); } /* .nav-cta has its own 0.4rem */
+.no-flex-gap .listing-header > * + * { margin-left: 1rem; }
+.no-flex-gap .listing-spec-row > * + * { margin-left: 0.75rem; }
+.no-flex-gap .listing-system-badge > * + * { margin-left: 0.5rem; }
+.no-flex-gap .order-line > * + * { margin-left: 0.75rem; }
+.no-flex-gap .build-header > * + * { margin-left: 0.75rem; }
+.no-flex-gap .faq-question > * + * { margin-left: 1rem; }
+.no-flex-gap .evidence-row > * + * { margin-left: 1.25rem; }
+.no-flex-gap .fg-row-06 > * + * { margin-left: 0.6rem; }
+/* a text label followed by an element, or an arrow/dot drawn by ::before, is not matched by "* + *" */
+.no-flex-gap .nav-dropdown-trigger > .nav-caret { margin-left: 0.3rem; }
+.no-flex-gap .build-spec > .spec-label { margin-right: 0.5rem; }
+.no-flex-gap .back-btn::before { margin-right: 0.5rem; }
+.no-flex-gap .listing-perf-item::before { margin-right: 0.5rem; }
+.no-flex-gap .perf-item::before { margin-right: 0.5rem; }
+.no-flex-gap .badge::before { margin-right: 0.3rem; }
+
+/* ---- Wrapping rows (and the button groups that stack on phones) ---------------------------------------------
+   Every item gets the gap on its right and bottom; the container pulls the same amount back, so the group
+   keeps its width and its alignment (left, centred or space-between). */
+.no-flex-gap .gallery-thumbs { margin-right: -0.5rem; margin-bottom: -0.5rem; }
+.no-flex-gap .gallery-thumbs > * { margin-right: 0.5rem; margin-bottom: 0.5rem; }
+.no-flex-gap .box-footer { margin-right: -0.75rem; margin-bottom: -0.75rem; }
+.no-flex-gap .box-footer > * { margin-right: 0.75rem; margin-bottom: 0.75rem; }
+.no-flex-gap .hero-buttons,
+.no-flex-gap .btn-group,
+.no-flex-gap .btn-row { margin-right: -1rem; margin-bottom: -1rem; }
+.no-flex-gap .hero-buttons > *,
+.no-flex-gap .btn-group > *,
+.no-flex-gap .btn-row > * { margin-right: 1rem; margin-bottom: 1rem; }
+.no-flex-gap .footer-inner { margin-right: -1rem; margin-bottom: calc(1.5rem - 1rem); }
+.no-flex-gap .footer-inner > * { margin-right: 1rem; margin-bottom: 1rem; }
+.no-flex-gap .footer-extra { margin-right: -0.9rem; margin-bottom: -0.9rem; }
+.no-flex-gap .footer-extra > * { margin-right: 0.9rem; margin-bottom: 0.9rem; }
+.no-flex-gap .footer-links { margin-right: -1.25rem; margin-bottom: -1.25rem; }
+.no-flex-gap .footer-links > * { margin-right: 1.25rem; margin-bottom: 1.25rem; }
+.no-flex-gap .footer-inner > .footer-links { margin-right: calc(1rem - 1.25rem); margin-bottom: calc(1rem - 1.25rem); }
+/* the sale banner is centred with auto margins, so it only gets space between its items and between its lines */
+.no-flex-gap .event-banner-inner { padding-top: 0; }
+.no-flex-gap .event-banner-inner > * { margin-top: 0.6rem; }
+.no-flex-gap .event-banner-inner > * + * { margin-left: 0.6rem; }
+
+@media (max-width: 900px) {
+  .no-flex-gap .footer-inner { margin-right: 0; margin-bottom: calc(1.5rem - 1.25rem); }
+  .no-flex-gap .footer-inner > * { margin-right: 0; margin-bottom: 1.25rem; }
+  .no-flex-gap .footer-inner > .footer-links { margin-right: -1.25rem; margin-bottom: 0; }
+}
+
+@media (max-width: 640px) {
+  .no-flex-gap .footer-links > * { margin-right: 1rem; margin-bottom: 1rem; }
+  .no-flex-gap .footer-inner > .footer-links { margin-right: -1rem; margin-bottom: 0.25rem; }
+  /* button groups stack in one column here: space between items only (their buttons are 100% wide) */
+  .no-flex-gap .hero-buttons,
+  .no-flex-gap .btn-group,
+  .no-flex-gap .btn-row { margin-right: 0; margin-bottom: 0; }
+  .no-flex-gap .hero-buttons > *,
+  .no-flex-gap .btn-group > *,
+  .no-flex-gap .btn-row > * { margin-right: 0; margin-bottom: 0; }
+  .no-flex-gap .hero-buttons > * + *,
+  .no-flex-gap .btn-group > * + *,
+  .no-flex-gap .btn-row > * + * { margin-top: 1rem; }
+  .no-flex-gap .event-banner-inner > * { margin-top: 0.4rem; }
+  .no-flex-gap .event-banner-inner > * + * { margin-left: 0.4rem; }
+}
+
+/* part-box cards below 390px give .box-footer its own margins (part-boxes.css), so combine them with the gap */
+@media (max-width: 389px) {
+  .no-flex-gap .box-footer { margin-right: calc(1rem - 0.75rem); margin-bottom: calc(1rem - 0.75rem); }
+}

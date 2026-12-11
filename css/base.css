@@ -60,7 +60,7 @@ button, input, select, textarea {
    have id="main". */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: -100px;
   left: 0.5rem;
   background: var(--accent); /* solid accent fill, white text on it (--accent-h merged into --accent, A-040) */
   color: #fff;
