@@ -2,6 +2,7 @@
   "id": "nov26-01",
   "title": "Ryzen 5 2600X / GTX 1660 TI",
   "status": "available",
+  "price": 550,
   "listedDate": "2026-11-15",
   "summary": "Cleaned and stress tested 1080p gaming PC.",
   "images": [
@@ -14,6 +15,7 @@
     "/images/img0515.jpg",
     "/images/img0517.jpg"
   ],
+  "videos": [],
   "components": {
     "cpu": "Ryzen 5 2600X",
     "gpu": "GTX 1660 TI",
@@ -52,5 +54,6 @@
     ]
   },
   "condition": "Good condition. Everything is used except the case and power supply, which are new.",
-  "price": 550
+  "eventId": "christmas-2026",
+  "eventPrice": 450
 }
