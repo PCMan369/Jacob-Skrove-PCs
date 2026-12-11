@@ -1,3 +1,22 @@
 {
-  "events": []
+  "events": [
+    {
+      "id": "christmas-2026",
+      "name": "Christmas Sale",
+      "active": true,
+      "starts": "2026-12-12",
+      "ends": "2026-12-24",
+      "banner": "Discounted for the Christmas season!",
+      "showCountdown": true
+    },
+    {
+      "id": "newyear-2026",
+      "name": "New Years Sale",
+      "active": true,
+      "starts": "2026-12-26",
+      "ends": "2027-01-01",
+      "banner": "Discounted for the New Year!",
+      "showCountdown": true
+    }
+  ]
 }
