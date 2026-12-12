@@ -222,6 +222,11 @@ h1, h2, h3, h4 {
    VISUAL_REDESIGN.md, home page decision 1, for the full comparison.
    ================================================================ */
 .hero {
+  /* Same accent wash as .page-hero above, but over a fixed 265px band instead of
+     100%: the interior page heroes are 265px tall (295px on three pages) while the
+     home hero is about 520px at desktop width, so a percentage would stretch the
+     fade over twice the distance and not match. Measured identical to About. */
+  background: linear-gradient(180deg, rgba(139,63,94,0.05) 0, transparent 265px);
   padding: 4.5rem 0 3.5rem;
   padding: clamp(4.5rem, 3rem + 6vw, 7.5rem) 0 clamp(3.5rem, 2.25rem + 5vw, 5.5rem);
   text-align: center;
