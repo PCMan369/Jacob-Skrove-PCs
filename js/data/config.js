@@ -50,7 +50,7 @@ const CONTACT = {
   // Where general contact-form submissions go. FormSubmit requires this
   // to be a real, confirmed email address (first submission triggers a
   // confirmation email to this address — click the link to activate it).
-  email: "jacobskrove@gmail.com", // TODO: replace with a dedicated business email when available
+  email: "jacobskrovepcs@gmail.com", // dedicated business email (changed from the personal Gmail); keep features.email.address below the same
 
   // FormSubmit endpoint is derived from `email` above. stitch.py fills it
   // into pages-src/contact.html and part-boxes.html ({{CONTACT_EMAIL}}), so
@@ -77,7 +77,7 @@ const features = {
   // visitors.
   email: {
     show: true,
-    address: "jacobskrove@gmail.com" // decided: personal Gmail for now, owner is using inbox rules to keep it manageable — see DECISIONS.md D29
+    address: "jacobskrovepcs@gmail.com" // the business email shown to visitors; keep the same as CONTACT.email above
   },
 
   facebook: {
