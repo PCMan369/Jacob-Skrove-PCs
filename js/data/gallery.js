@@ -41,42 +41,42 @@ const currentBuilds = [
   {
     "src": "images/img0671.jpg",
     "alt": "Ryzen 7 5700G / RTX 3070, photo 7"
-  },
-  {
-    "src": "images/img0511.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 1"
-  },
-  {
-    "src": "images/img0504.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 2"
-  },
-  {
-    "src": "images/img0510.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 3"
-  },
-  {
-    "src": "images/img0513.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 4"
-  },
-  {
-    "src": "images/img0512.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 5"
-  },
-  {
-    "src": "images/img0514.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 6"
-  },
-  {
-    "src": "images/img0515.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 7"
-  },
-  {
-    "src": "images/img0517.jpg",
-    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 8"
   }
 ];
 
 const completedBuilds = [
+  {
+    "src": "images/img0511.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 1 — previously sold"
+  },
+  {
+    "src": "images/img0504.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 2 — previously sold"
+  },
+  {
+    "src": "images/img0510.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 3 — previously sold"
+  },
+  {
+    "src": "images/img0513.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 4 — previously sold"
+  },
+  {
+    "src": "images/img0512.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 5 — previously sold"
+  },
+  {
+    "src": "images/img0514.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 6 — previously sold"
+  },
+  {
+    "src": "images/img0515.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 7 — previously sold"
+  },
+  {
+    "src": "images/img0517.jpg",
+    "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 8 — previously sold"
+  },
   {
     "src": "images/oct26-01-blue-angle.jpg",
     "alt": "Ryzen 5 3600 / RX 5700 XT, blue lighting, angled view — previously sold"

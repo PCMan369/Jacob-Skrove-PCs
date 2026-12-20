@@ -94,7 +94,7 @@ const builds = [
   {
     "id": "nov26-01",
     "title": "Ryzen 5 2600X / GTX 1660 TI",
-    "status": "available",
+    "status": "sold",
     "price": "$550",
     "eventId": "christmas-2026",
     "eventPrice": "$450",
