@@ -13,38 +13,37 @@
   ================================================================
 */
 
-const currentBuilds = [
+const currentBuilds = [];
+
+const completedBuilds = [
   {
     "src": "images/img0667.jpeg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 1"
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 1 — previously sold"
   },
   {
     "src": "images/img0665.jpeg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 2"
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 2 — previously sold"
   },
   {
     "src": "images/img0666.jpeg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 3"
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 3 — previously sold"
   },
   {
     "src": "images/img0668.jpeg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 4"
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 4 — previously sold"
   },
   {
     "src": "images/img0670.jpg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 5"
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 5 — previously sold"
   },
   {
     "src": "images/img0669.jpeg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 6"
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 6 — previously sold"
   },
   {
     "src": "images/img0671.jpg",
-    "alt": "Ryzen 7 5700G / RTX 3070, photo 7"
-  }
-];
-
-const completedBuilds = [
+    "alt": "Ryzen 7 5700G / RTX 3070, photo 7 — previously sold"
+  },
   {
     "src": "images/img0511.jpg",
     "alt": "Ryzen 5 2600X / GTX 1660 TI, photo 1 — previously sold"

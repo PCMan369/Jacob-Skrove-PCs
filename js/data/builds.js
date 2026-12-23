@@ -18,7 +18,7 @@ const builds = [
   {
     "id": "nov26-02",
     "title": "Ryzen 7 5700G / RTX 3070",
-    "status": "available",
+    "status": "sold",
     "price": "$850",
     "eventId": "christmas-2026",
     "eventPrice": "$750",
