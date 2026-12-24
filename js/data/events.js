@@ -17,6 +17,7 @@ const events = [
 
   {
     id: "christmas-2026",
+    boxDiscount: 1,
     name: "Christmas Sale",
     active: true,
     starts: new Date("2026-12-11T00:00:00"),
