@@ -11,6 +11,9 @@
   ================================================================
 */
 
+// Taken off every part box while any sale is running (see js/data/events.js).
+var PART_BOX_SALE_DISCOUNT = 1;
+
 function renderPartBoxCard(box) {
   var label = box.brand ? box.brand + ' ' + box.model : box.model;
   var safeLabel = escapeHtml(label); // all box text comes from the admin form: escape it (js/render/escape.js)
@@ -29,8 +32,18 @@ function renderPartBoxCard(box) {
     ? '<p class="box-condition">' + escapeHtml(box.condition) + '</p>'
     : '';
 
+  var price = box.price;
+  var priceHtml = '<div class="box-price">' + escapeHtml(price) + '</div>';
+  var onSale = typeof features !== 'undefined' && features.events && features.events.show &&
+    typeof getActiveEvent === 'function' && getActiveEvent();
+  if (onSale) {
+    price = '$' + Math.max(0, parseFloat(String(box.price).replace(/[^0-9.]/g, '')) - PART_BOX_SALE_DISCOUNT);
+    priceHtml = '<div class="price-original">' + escapeHtml(box.price) + '</div>' +
+      '<div class="box-price">' + escapeHtml(price) + '</div>';
+  }
+
   return (
-    '<div class="box-card" data-id="' + escapeHtml(box.id) + '" data-price="' + escapeHtml(box.price) + '" data-label="' + safeLabel + '">' +
+    '<div class="box-card" data-id="' + escapeHtml(box.id) + '" data-price="' + escapeHtml(price) + '" data-label="' + safeLabel + '">' +
       '<div class="box-image">' + imageHtml + '</div>' +
       '<div class="box-body">' +
         categoryHtml +
@@ -38,7 +51,7 @@ function renderPartBoxCard(box) {
         conditionHtml +
         '<div class="box-footer">' +
           '<div class="box-price-wrap">' +
-            '<div class="box-price">' + escapeHtml(box.price) + '</div>' +
+            priceHtml +
             '<div class="box-stock">' + escapeHtml(box.quantity) + ' available</div>' +
           '</div>' +
           '<div class="qty-picker">' +
