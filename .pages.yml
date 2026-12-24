@@ -236,7 +236,7 @@ content:
       - name: events
         label: Sales
         type: object
-        description: "A sale puts a banner across the top of every page from its first day to its last day (the last day is included). Only one shows at a time. For a discounted PC, type this sale's code into that listing's Sale event box and its sale price into Sale price. Switch a sale off to end it early."
+        description: "A sale puts a banner across the top of every page from its first day to its last day (the last day is included). Only one shows at a time. For a discounted PC, type this sale's code into that listing's Sale event box and its sale price into Sale price. Part boxes are discounted automatically. Switch a sale off to end it early."
         list:
           collapsible:
             collapsed: true
@@ -263,6 +263,13 @@ content:
             options:
               format: "yyyy-MM-dd"
           - { name: banner, label: "Banner message (example: Priced to move.)", type: string, required: true }
+          - name: boxDiscount
+            label: Dollars off each part box
+            type: number
+            default: 1
+            description: "Taken off every part box during this sale. Leave empty for $1, or type 0 for no box discount."
+            options:
+              min: 0
           - name: showCountdown
             label: Show a "days left" countdown
             type: boolean

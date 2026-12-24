@@ -29,6 +29,7 @@ for attempt in 1 2 3; do
   python3 build-tools/photos.py
   python3 build-tools/videos.py
   python3 build-tools/content.py
+  python3 build-tools/box_discount.py
   python3 build-tools/stitch.py
 
   mapfile -t SAVE_PATHS < <(save_paths)

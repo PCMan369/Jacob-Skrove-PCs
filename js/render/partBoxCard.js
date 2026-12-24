@@ -11,9 +11,6 @@
   ================================================================
 */
 
-// Taken off every part box while any sale is running (see js/data/events.js).
-var PART_BOX_SALE_DISCOUNT = 1;
-
 function renderPartBoxCard(box) {
   var label = box.brand ? box.brand + ' ' + box.model : box.model;
   var safeLabel = escapeHtml(label); // all box text comes from the admin form: escape it (js/render/escape.js)
@@ -36,8 +33,9 @@ function renderPartBoxCard(box) {
   var priceHtml = '<div class="box-price">' + escapeHtml(price) + '</div>';
   var onSale = typeof features !== 'undefined' && features.events && features.events.show &&
     typeof getActiveEvent === 'function' && getActiveEvent();
-  if (onSale) {
-    price = '$' + Math.max(0, parseFloat(String(box.price).replace(/[^0-9.]/g, '')) - PART_BOX_SALE_DISCOUNT);
+  // Dollars off comes from the running sale's "Dollars off each part box" field.
+  if (onSale && onSale.boxDiscount > 0) {
+    price = '$' + Math.max(0, parseFloat(String(box.price).replace(/[^0-9.]/g, '')) - onSale.boxDiscount);
     priceHtml = '<div class="price-original">' + escapeHtml(box.price) + '</div>' +
       '<div class="box-price">' + escapeHtml(price) + '</div>';
   }
